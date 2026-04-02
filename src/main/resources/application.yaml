@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: rabbit-sender
+
+  rabbitmq:
+    host: localhost
+    username: guest
+    password: guest
+
+telegram-client:
+  sender-bot:
+    bot-username: lab7SenderBot
+    bot-token: 8626945338:AAFhm2ciEIz88rBxm8xUQeKC1CaRC-Xj7t4
+  listener-bot:
+    bot-username: lab7ListenerBot
+    bot-token: 7981693714:AAHgAZ4gT8pr6_gwxgnDJCyFJeJ1Ah5lB-k
+
