@@ -11,4 +11,5 @@ public class CrazyMessage {
     private Long senderId;
     private String senderName;
     private String content;
+    private CrazyEventType eventType;
 }
