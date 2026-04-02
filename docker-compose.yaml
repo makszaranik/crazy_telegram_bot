@@ -11,7 +11,7 @@ services:
       - crazy_message_sender_rabbitmq_data:/var/lib/rabbitmq
 
   telegram_bot:
-    image: telegram_bot
+    image: telegram_bot:1.0.0
     depends_on:
       - rabbitmq
     environment:
