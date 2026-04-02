@@ -14,9 +14,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitConfig {
 
-    public static final String MESSAGE_QUEUE = "crazy.message.queue";
-    public static final String MESSAGE_EXCHANGE = "crazy.message.exchange";
-
 
     @Bean
     public JacksonJsonMessageConverter jsonMessageConverter() {
@@ -30,23 +27,6 @@ public class RabbitConfig {
         template.setMessageConverter(jsonConverter);
         return template;
 
-    }
-
-    @Bean
-    public DirectExchange messageExchange() {
-        return new DirectExchange(MESSAGE_EXCHANGE);
-    }
-
-    @Bean
-    public Queue messageQueue() {
-        return new Queue(MESSAGE_QUEUE, true);
-    }
-
-    @Bean
-    public Binding bindingMessageQueue(Queue messageQueue, DirectExchange messageExchange) {
-        return BindingBuilder.bind(messageQueue)
-            .to(messageExchange)
-            .with(MESSAGE_QUEUE);
     }
 
 }
