@@ -7,8 +7,11 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
+    restart: always
     volumes:
       - crazy_message_sender_rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - efk-shared
 
   telegram_bot:
     image: telegram_bot:1.0.0
@@ -19,7 +22,15 @@ services:
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: guest
       SPRING_RABBITMQ_PASSWORD: guest
-      restart: always
+    restart: always
+    volumes:
+      - /Users/max/Documents/shared-logs:/logs
+    networks:
+      - efk-shared
 
 volumes:
   crazy_message_sender_rabbitmq_data:
+
+networks:
+  efk-shared:
+    external: true
